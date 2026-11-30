@@ -14,7 +14,16 @@
                 <th class="p-4">Último Grado</th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100 text-sm">
+        <tbody>
+        
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
         </tbody>
     </table>
 </div>

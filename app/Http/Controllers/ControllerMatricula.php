@@ -14,4 +14,8 @@ class ControllerMatricula extends Controller
     {
         return view('matricula.store');
     }
+    public function create()
+    {
+        return view('matricula.create');
+    }
 }

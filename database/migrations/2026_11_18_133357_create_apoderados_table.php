@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('nombres');
             $table->string('apellidos');
-            $table->string('dni');
+            $table->string('dni', 8)->unique();
             $table->string('telefono');
+            $table->string('email')->nullable();
+            $table->string('parentesco');
             $table->timestamps();
         });
     }

@@ -54,7 +54,7 @@
                 
                 <a href="/matricula" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col items-center justify-center text-center">
                     <i data-lucide="user-plus" class="w-8 h-8 text-blue-600 mb-3"></i>
-                    <span class="text-sm font-medium text-slate-700">Registrar matrícula</span>
+                    <span class="text-sm font-medium text-slate-700 ">Registrar matrícula</span>
                 </a>
 
                 <a href="/estudiantes" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col items-center justify-center text-center">

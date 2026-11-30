@@ -1,106 +1,72 @@
 @extends('layouts.main')
-@section('titulo', 'Matrícula')
-@section('subtitulo', 'Gestión de matrículas')
-
+@section('titulo', 'Lista de Matrículas')
+@section('subtitulo', ' ')
 @section('contenido')
 <div>
-    <div class="mb-4">
-        <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-medium">
-            <i class="fas fa-plus bg-blue-600 text-white p-1 rounded-lg"></i> Nueva matrícula
+    <!-- Botón Nueva matrícula -->
+    <div class="mb-4 flex justify-end">
+        <a href="{{ route('matricula.create') }}" class="inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-800">
+            <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm">+</span>
+            Nueva matrícula
         </a>
     </div>
 
-    <!-- Indicadores de pasos -->
-    <div class="flex justify-between mb-8 text-sm">
-        <span id="tab-1" class="font-bold text-blue-600">1. Datos del alumno</span>
-        <span id="tab-2" class="text-gray-400">2. Datos del apoderado</span>
-        <span id="tab-3" class="text-gray-400">3. Documentos</span>
-        <span id="tab-4" class="text-gray-400">4. Confirmación</span>
+    <!-- Buscador y Filtro -->
+    <div class="flex items-center gap-3 w-full mb-4">
+        <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+            <input type="text" placeholder="Buscar por nombre, DNI o grado..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500" />
+        </div>
+        <select class="min-w-[180px] px-3 py-2 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500">
+            <option value="">Todos los grados</option>
+            <option value="1">1° Grado</option>
+            <option value="2">2° Grado</option>
+        </select>
     </div>
 
-    <form id="form-matricula" action="{{ route('matricula.store') }}" method="POST" class="bg-white p-6 rounded-xl shadow-sm">
-        @csrf
+    <!-- Tabla -->
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 border-b border-slate-100 text-xs font-semibold text-slate-500 uppercase">
+                    <th class="p-4">N°</th>
+                    <th class="p-4">Nombre Completo</th>
+                    <th class="p-4">Grado</th>
+                    <th class="p-4">Estado</th>
+                    <th class="p-4 text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+                @php
+                    $alumnos = [
+                        ['Sofía Torres García', '1° Secundaria', 'Activo'],
+                        ['Mateo Rojas Díaz', '2° Primaria', 'Activo'],
+                        ['Valentina Castillo Pérez', '1° Primaria', 'Pendiente'],
+                        ['Diego Fernández Ruiz', '3° Secundaria', 'Activo'],
+                    ];
+                @endphp
 
-        <!-- PASO 1: Datos del alumno -->
-        <div id="paso-1" class="paso-formulario">
-            <h2 class="text-lg font-semibold text-[#073366] mb-4">Datos del alumno</h2>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium mb-1">Nombres *</label>
-                    <input type="text" name="nombres" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">Apellidos *</label>
-                    <input type="text" name="apellidos" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">Fecha de nacimiento *</label>
-                    <input type="date" name="fecha_nacimiento" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">DNI *</label>
-                    <input type="text" name="dni" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">Género *</label>
-                    <select name="genero" class="w-full border rounded-lg p-2.5" required>
-                        <option value="">Seleccionar</option>
-                        <option value="F">Femenino</option>
-                        <option value="M">Masculino</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">Grado al que postula *</label>
-                    <select name="grado" class="w-full border rounded-lg p-2.5" required>
-                        <option value="">Seleccionar</option>
-                        <option value="1">1° Primaria</option>
-                        <option value="2">2° Primaria</option>
-                        <option value="3">3° Primaria</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <!-- PASO 2: Datos del apoderado -->
-        <div id="paso-2" class="paso-formulario hidden">
-            <h2 class="text-lg font-semibold text-[#073366] mb-4">Datos del apoderado</h2>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium mb-1">Nombres del apoderado *</label>
-                    <input type="text" name="apoderado_nombres" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">DNI del apoderado *</label>
-                    <input type="text" name="apoderado_dni" class="w-full border rounded-lg p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">Teléfono *</label>
-                    <input type="text" name="apoderado_telefono" class="w-full border rounded-lg p-2.5" required>
-                </div>
-            </div>
-        </div>
-
-        <!-- PASO 3: Documentos -->
-        <div id="paso-3" class="paso-formulario hidden">
-            <h2 class="text-lg font-semibold text-[#073366] mb-4">Documentos</h2>
-            <p class="text-gray-600 text-sm">Sube los documentos requeridos aquí.</p>
-        </div>
-
-        <!-- PASO 4: Confirmación -->
-        <div id="paso-4" class="paso-formulario hidden">
-            <h2 class="text-lg font-semibold text-[#073366] mb-4">Confirmación</h2>
-            <p class="text-gray-600 text-sm">Revisa que todos los datos sean correctos antes de finalizar la matrícula.</p>
-        </div>
-
-        <!-- Botones inferiores -->
-        <div class="flex justify-between mt-8 pt-4 border-t">
-            <button type="button" id="btn-anterior" class="px-5 py-2 border rounded-lg text-gray-600">Cancelar</button>
-            <button  type="button" id="btn-siguiente" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Siguiente</button>
-        </div>
-    </form>
+                @foreach($alumnos as $i => $alumno)
+                <tr class="hover:bg-slate-50">
+                    <td class="p-4">{{ $i + 1 }}</td>
+                    <td class="p-4 font-medium text-slate-800">{{ $alumno[0] }}</td>
+                    <td class="p-4">{{ $alumno[1] }}</td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-1 text-xs font-medium rounded-full {{ $alumno[2] == 'Activo' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">
+                            {{ $alumno[2] }}
+                        </span>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex items-center justify-center gap-3">
+                            <a href="#" title="Ver" class="text-slate-600 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></a>
+                            <a href="#" title="Editar" class="text-slate-600 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+                            <a href="#" onclick="window.print()" title="Imprimir" class="text-slate-600 hover:text-emerald-600"><i data-lucide="printer" class="w-4 h-4"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 </div>
 @endsection
-
-@push('scripts')
-    <script src="{{ asset('js/matricula-wizard.js') }}"></script>
-@endpush
