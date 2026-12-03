@@ -51,11 +51,14 @@
                         </button>
 
                         <div id="userMenu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg border border-slate-200 py-1 z-50">
-                            <a href="{{ url('/') }}" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-100 flex items-center gap-2">
-                                <i data-lucide="log-out" class="w-4 h-4"></i>
-                                Cerrar sesión
-                            </a>
-                        </div>
+         <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-100 flex items-center gap-2 cursor-pointer">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            Cerrar sesión
+        </button>
+    </form>
+</div>
                     </div>
                 </div>
             </header>

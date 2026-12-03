@@ -1,25 +1,24 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Providers;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
+use Illuminate\Support\ServiceProvider;
 
-class DatabaseSeeder extends Seeder
+class AppServiceProvider extends ServiceProvider
 {
-    use WithoutModelEvents;
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
 
     /**
-     * Seed the application's database.
+     * Bootstrap any application services.
      */
-    public function run(): void
+    public function boot(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        //
     }
 }

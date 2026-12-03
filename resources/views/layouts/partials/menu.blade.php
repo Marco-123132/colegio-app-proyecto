@@ -12,7 +12,7 @@
           <i class="fas fa-user w-5 text-center"></i>
           <span>Estudiantes</span>
       </a>
-      <a href="{{route('pagos.index')}}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('pagos.*') ? 'bg-[#1D63B8] text-white font-medium shadow-sm' : 'text-blue-100 hover:bg-blue-900/60' }}">
+      <a href="{{route('pago.index')}}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('pagos.*') ? 'bg-[#1D63B8] text-white font-medium shadow-sm' : 'text-blue-100 hover:bg-blue-900/60' }}">
           <i class="fas fa-credit-card w-5 text-center"></i>
           <span>Pagos</span>
       </a>

@@ -10,12 +10,13 @@ class ControllerMatricula extends Controller
     {
         return view('matricula.index');
     }
-    public function store()
-    {
-        return view('matricula.store');
-    }
     public function create()
     {
         return view('matricula.create');
+    }
+    public function store()
+    {
+       
+        return redirect()->route('matricula.index');
     }
 }
