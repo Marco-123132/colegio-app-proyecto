@@ -1,143 +1,52 @@
 @extends('layouts.main')
-@section('subtitulo', 'Nuevo Prestamo')
+@section('subtitulo', 'Nuevo Pago')
+
 @section('boton-crear')
-    <a href="{{ route('pagos.index') }}" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500">
-        <i class="fa-solid fa-arrow-left"></i> Regresar
+    <a href="{{ route('pagos.index') }}" class="bg-slate-600 text-white px-4 py-2 rounded-lg hover:bg-slate-700 text-sm font-medium">
+        Regresar
     </a>
 @endsection
-@section('contenido')
-    <form action="{{ route('pagos.store') }}" method="post" class="grid grid-cols-4 gap-4">
-        @csrf
-        <div class="flex flex-col col-span-3">
-            <label>Estudiante</label>
-            <select name="cliente_id" class="border border-gray-300 rounded px-2 py-1">
-                <option value="">Seleccione un estudiante</option>
-                @foreach ($estudiantes as $estudiante)
-                    <option value="{{ $estudiante->id }}" @if (old('estudiante_id') == $estudiante->id) selected @endif>
-                        {{ $estudiante->nombre }}</option>
-                @endforeach
-            </select>
-            @error('estudiante_id')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Fecha Prestamo</label>
-            <input type="date" name="fecha_prestamo" class="border border-gray-300 rounded px-2 py-1"
-                value="{{ old('fecha_prestamo') }}" />
-            @error('fecha_prestamo')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
 
-        <div class="col-span-4 grid grid-cols-4" x-data='{libros: @json($libros), libroSeleccionado: null, librosSeleccionados : [] }' x-init="console.log(libros)">
-            <div class="flex flex-col col-span-3">
-                <label>Libros</label>
-                <select class="border border-gray-300 rounded px-2 py-1" x-model="libroSeleccionado">
-                    <option value="">Seleccione un libro</option>
-                    @foreach ($libros as $libro )
-                        <option value="{{ $libro->id }}" @if (old('libro_id') == $libro->id) selected @endif>
-                            {{ $libro->titulo }} - {{ $libro->autore->nombre }} - {{ $libro->categoria->nombre }}
+@section('contenido')
+    <form action="{{ route('pagos.store') }}" method="POST" class="bg-white p-6 rounded-xl shadow-sm max-w-2xl">
+        @csrf
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Estudiante *</label>
+                <select name="estudiante_id" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+                    <option value="">Seleccione un estudiante...</option>
+                    @foreach ($estudiantes as $estudiante)
+                        <option value="{{ $estudiante->id }}">
+                            {{ $estudiante->dni }} - {{ $estudiante->nombres }} {{ $estudiante->apellidos }}
                         </option>
                     @endforeach
                 </select>
             </div>
-            <div class="flex items-end justify-center">
-                <button type="button" class="bg-blue-500 rounded px-3 py-1" x-on:click="librosSeleccionados.push(libros.find(l => l.id == libroSeleccionado)); console.log(librosSeleccionados)">Agregar</button>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Concepto *</label>
+                <input type="text" name="concepto" placeholder="Ej. Matrícula 2026 / Pensión Marzo" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
             </div>
-            <div class="col-span-4 mt-5">
-                <table class="border border-gray-300 w-full">
-                    <thead>
-                        <tr>
-                            <th class="border border-gray-300 px-2 py-1">Titulo</th>
-                            <th class="border border-gray-300 px-2 py-1">Autor</th>
-                            <th class="border border-gray-300 px-2 py-1">Categoria</th>
-                            <th class="border border-gray-300 px-2 py-1">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <template x-for="(li,index) in librosSeleccionados" :key="li.id">
-                            <tr>
-                                <td class="border border-gray-300 px-2 py-1">
-                                    <span x-text="li.titulo"></span>
-                                </td>
-                                <td class="border border-gray-300 px-2 py-1">
-                                     <span x-text="li.autore.nombre"></span>
-                                </td>
-                                <td class="border border-gray-300 px-2 py-1">
-                                    <span x-text="li.categoria.nombre"></span>
-                                </td>
-                                <td class="border border-gray-300 px-2 py-1">
-                                    <button type="button" class="bg-red-500 rounded px-3 py-1"
-                                        x-on:click="delete librosSeleccionados[index]">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                        </template>
-                    </tbody>
-                </table>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Monto (S/) *</label>
+                <input type="number" step="0.01" name="monto" placeholder="150.00" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Fecha de pago *</label>
+                <input type="date" name="fecha_pago" value="{{ date('Y-m-d') }}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
             </div>
         </div>
 
-
-
-        {{-- <div class="flex flex-col">
-            <label>Titulo</label>
-            <input type="text" name="titulo" class="border border-gray-300 rounded px-2 py-1" value="{{ old('titulo') }}"/>
-            @error('titulo')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Precio</label>
-            <input type="text" name="precio" class="border border-gray-300 rounded px-2 py-1" value="{{ old('precio') }}"/>
-            @error('precio')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Codigo SBN</label>
-            <input type="text" name="codigo_sbn" class="border border-gray-300 rounded px-2 py-1" value="{{ old('codigo_sbn') }}"/>
-            @error('codigo_sbn')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Fecha Publicación</label>
-            <input type="date" name="fecha_publicacion" class="border border-gray-300 rounded px-2 py-1" value="{{ old('fecha_publicacion') }}"/>
-            @error('fecha_publicacion')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Categoria</label>
-            <select name="categoria_id" class="border border-gray-300 rounded px-2 py-1">
-                <option value="">Seleccione una categoria</option>
-                @foreach ($categorias as $categoria)
-                    <option value="{{ $categoria->id }}" @if (old('categoria_id') == $categoria->id) selected @endif>{{ $categoria->nombre }}</option>
-                @endforeach
-            </select>
-            @error('categoria_id')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div class="flex flex-col">
-            <label>Autor</label>
-            <select name="autore_id" class="border border-gray-300 rounded px-2 py-1">
-                <option value="">Seleccione un autor</option>
-                @foreach ($autores as $autore)
-                    <option value="{{ $autore->id }}" @if (old('autore_id') == $autore->id) selected @endif>{{ $autore->nombre }}</option>
-                @endforeach
-            </select>
-            @error('autore_id')
-                <span class="text-red-500 text-sm">{{ $message }}</span>
-            @enderror
-        </div>
-        <div>
-            <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500">
-                Guardar
+        <div class="mt-6 flex justify-end gap-3">
+            <a href="{{ route('pagos.index') }}" class="px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50">
+                Cancelar
+            </a>
+            <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+                Guardar Pago
             </button>
-        </div> --}}
+        </div>
     </form>
 @endsection

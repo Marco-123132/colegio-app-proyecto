@@ -1,66 +1,55 @@
 @extends('layouts.main')
-@section('subtitulo','Prestamos')
+@section('subtitulo', 'Pagos')
+
 @section('boton-crear')
-<a href="{{ route('pagos.create') }}" class="bg-cyan-700 text-white px-4 py-2 rounded hover:bg-cyan-500">Crear Prestamo</a>
+    <a href="{{ route('pagos.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium">
+        + Nuevo Pago
+    </a>
 @endsection
+
 @section('contenido')
-<h1>Lista de Pagos</h1>
-@if(session('correcto'))
-<div class="bg-green-500 text-white px-4 py-2 rounded mb-4">
-    {{ session('correcto') }}
-</div>
-@endif
-@if(session('error'))
-<div class="bg-red-500 text-white px-4 py-2 rounded mb-4">
-    {{ session('error') }}
-</div>
-@endif
-<div class="w-full overflow-auto">
-    <table class="min-w-full shadow-2xs divide-y divide-x divide-gray-200 bg-white rounded border border-gray-200">
-        <thead class="bg-gray-200 border border-gray-300">
-            <tr>
-                <th class="py-2 text-left px-2">Estudiante</th>
-                <th class="py-2 text-left px-2">Concepto</th>
-                <th class="py-2 text-left px-2">Monto</th>
-                <th class="py-2 text-center px-2">Acciones</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-x divide-gray-200">
-            @foreach ($matriculas as $estudiante)
-            <tr>
-                <td class="px-2 py-2">{{ $estudiante->nombre }}</td>
-                <td class="px-2 py-2">{{ $estudiante->concepto }}</td>
-                <td class="px-2 py-2">{{ $estudiante->monto }}</td>
-                <td class="px-2 py-2 flex space-x-1 justify-center">
-                    <a href="{{ route('pagos.edit',$estudiante->id) }}" class="px-4 py-1 bg-green-600 text-white rounded">
-                        <i class="fas fa-edit"></i>
-                    </a>
-                    <button type="button" class="rounded px-4 py-1 bg-red-600 text-white" 
-                        onclick="document.getElementById('modal-delete-{{ $estudiante->id }}').classList.remove('hidden')">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                    <div class="fixed inset-0 bg-black/30 z-50 flex items-center justify-center hidden" id="modal-delete-{{ $libro->id }}"> <!--CONFIRMAR ELIMINAR -->
-                        <div class="bg-white p-5 rounded shadow-lg"><!-- Contenido del MOdal -->
-                            <h1 class="bg-red-400 p-2 rounded">Confirmar Eliminación</h1>
-                            <p class="px-2 mt-4 mb-4">
-                                ¿Estás seguro de que deseas eliminar este pago?
-                            </p>
-                            <div class="bg-gray-200 p-2 rounded flex justify-end space-x-2">
-                                <button type="button" class="px-4 py-1 bg-gray-400 text-white rounded" onclick="document.getElementById('modal-delete-{{ $libro->id }}').classList.add('hidden')">Cancelar</button>
-                                <form action="{{ route('pagos.destroy',$libro->id) }}" method="post">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="px-4 py-1 bg-red-600 text-white rounded">
-                                        Eliminar
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
+    @if(session('success'))
+        <div class="mb-4 p-3 rounded-lg bg-emerald-100 text-emerald-700 text-sm">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-slate-100 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
+                    <th class="p-4">N°</th>
+                    <th class="p-4">Estudiante</th>
+                    <th class="p-4">Concepto</th>
+                    <th class="p-4">Monto (S/)</th>
+                    <th class="p-4">Fecha</th>
+                    <th class="p-4">Estado</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+                @forelse ($pagos as $pago)
+                <tr>
+                    <td class="p-4">{{ $loop->iteration }}</td>
+                    <td class="p-4 font-medium text-slate-800">
+                        {{ $pago->estudiante?->nombres }} {{ $pago->estudiante?->apellidos }}
+                    </td>
+                    <td class="p-4">{{ $pago->concepto }}</td>
+                    <td class="p-4 font-semibold text-slate-800">S/ {{ number_format($pago->monto, 2) }}</td>
+                    <td class="p-4">{{ $pago->fecha_pago }}</td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+                            {{ $pago->estado }}
+                        </span>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="p-4 text-center text-slate-400">
+                        No hay pagos registrados aún.
+                    </td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

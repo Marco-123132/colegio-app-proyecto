@@ -2,49 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Pagos;
 use App\Models\Estudiante;
-use App\Models\Matricula;
+use Illuminate\Http\Request;
 
 class ControllerPagos extends Controller
 {
     public function index()
 {
-    // Cambia 'estado', 'pagado' por el nombre exacto de la columna y valor de tu tabla matriculas
-    $matriculas = Matricula::with('estudiante')->where('estado', 'pagado')->get();
-
-    return view('pagos.index', compact('matriculas'));
+    $pagos = Pagos::with('estudiante')->orderBy('id', 'desc')->get();
+    return view('pagos.index', compact('pagos'));
 }
 
     public function create()
     {
-        $matricula= Matricula::with(['autore', 'categoria'])->get();
-        $estudiantes = Estudiante::get();
-        return view('pagos.create',compact('estudiantes','matricula'));
+        $estudiantes = Estudiante::all();
+        return view('pagos.create', compact('estudiantes'));
     }
-    
+
     public function store(Request $request)
     {
-        //
-    }
-    
-    public function show($id)
-    {
-        //
-    }
+        $request->validate([
+            'estudiante_id' => 'required|exists:estudiantes,id',
+            'concepto'      => 'required|string|max:150',
+            'monto'         => 'required|numeric|min:0',
+            'fecha_pago'    => 'required|date',
+        ]);
 
-    public function edit($id)
-    {
-        //
-    }
+        Pagos::create([
+            'estudiante_id' => $request->estudiante_id,
+            'concepto'      => $request->concepto,
+            'monto'         => $request->monto,
+            'fecha_pago'    => $request->fecha_pago,
+            'estado'        => 'pagado',
+        ]);
 
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
+        return redirect()->route('pagos.index')->with('success', 'Pago registrado correctamente.');
     }
 }

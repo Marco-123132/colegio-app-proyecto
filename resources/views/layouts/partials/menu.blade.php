@@ -16,10 +16,7 @@
           <i class="fas fa-credit-card w-5 text-center"></i>
           <span>Pagos</span>
       </a>
-      <a href="{{route('reportes.index')}}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('reportes.*') ? 'bg-[#1D63B8] text-white font-medium shadow-sm' : 'text-blue-100 hover:bg-blue-900/60' }}">
-          <i class="fa-solid fa-file w-5 text-center"></i>
-          <span>Reportes</span>
-      </a>
+      
       <a href="{{route('configuracion.index')}}" class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('configuracion.*') ? 'bg-[#1D63B8] text-white font-medium shadow-sm' : 'text-blue-100 hover:bg-blue-900/60' }}">
           <i class="fas fa-cog w-5 text-center"></i>
           <span>Configuración</span>
