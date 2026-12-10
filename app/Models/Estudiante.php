@@ -16,4 +16,8 @@ class Estudiante extends Model
         'apoderado',
         'telefono',
     ];
+    public function matriculas()
+{
+    return $this->hasMany(Matricula::class, 'estudiante_id');
+}
 }

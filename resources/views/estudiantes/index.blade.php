@@ -15,15 +15,22 @@
             </tr>
         </thead>
         <tbody>
+        <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+    @foreach ($estudiantes as $estudiante)
+    <tr>
+        <td class="p-4">{{ $estudiante->dni }}</td>
+        <td class="p-4 font-medium text-slate-800">
+            {{ $estudiante->nombres }} {{ $estudiante->apellidos }}
+        </td>
+        <td class="p-4">{{ $estudiante->apoderado }}</td>
+        <td class="p-4">{{ $estudiante->telefono ?: 'Sin teléfono' }}</td>
+        <td class="p-4">
+            {{ $estudiante->matriculas->last()->grado ?? 'Sin matrícula' }}
+        </td>
+    </tr>
+    @endforeach
+</tbody>
         
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-            
         </tbody>
     </table>
 </div>
