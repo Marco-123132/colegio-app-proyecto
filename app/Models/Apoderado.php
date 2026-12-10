@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Apoderado extends Model
 {
-    protected $fillable = ['nombres', 'apellidos', 'dni', 'telefono', 'email', 'parentesco'];
+    protected $table = 'apoderados';
 
-    public function matriculas()
-    {
-        return $this->hasMany(Matricula::class);
-    }
+    protected $fillable = [
+        'nombres',
+        'apellidos',
+        'telefono',
+        'dni',
+    ];
 }

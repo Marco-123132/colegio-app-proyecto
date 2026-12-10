@@ -13,10 +13,13 @@ return new class extends Migration
             $table->string('dni', 8)->unique();
             $table->string('nombres');
             $table->string('apellidos');
-            $table->date('fecha_nacimiento')->nullable();
-            $table->string('apoderado')->nullable();
-            $table->string('telefono', 15)->nullable();
+            $table->date('fecha_nacimiento');
+            $table->string('apoderado');
+            $table->string('telefono');
             $table->timestamps();
+            
+
+            
         });
     }
 

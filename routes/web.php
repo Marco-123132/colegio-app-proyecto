@@ -18,9 +18,12 @@ Route::get('/', function () {
 Route::get('/matricula', [ControllerMatricula::class, 'index'])->name('matricula.index');
 Route::post('/matricula', [ControllerMatricula::class, 'store'])->name('matricula.store');
 Route::get('/matricula/crear', [ControllerMatricula::class, 'create'])->name('matricula.create');
+Route::get('/matricula/{id}', [ControllerMatricula::class, 'show'])->name('matricula.show');
+Route::get('/matricula/{id}/editar', [ControllerMatricula::class, 'edit'])->name('matricula.edit');
 Route::get('/estudiantes', [ControllerEstudiantes::class, 'index'])->name('estudiante.index');
-Route::get('/pagos', [ControllerPagos::class, 'index'])->name('pago.index');
-
+Route::get('/pagos', [ControllerPagos::class, 'index'])->name('pagos.index');
+Route::get('/pagos/create', [ControllerPagos::class, 'create'])->name('pagos.create');
+Route::post('/pagos', [ControllerPagos::class, 'store'])->name('pagos.store');
 Route::get('/reportes', [ControllerReportes::class, 'index'])->name('reportes.index');
 
 Route::get('/configuracion', [ControllerConfiguracion::class, 'index'])->name('configuracion.index');

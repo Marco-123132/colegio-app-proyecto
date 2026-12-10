@@ -11,17 +11,30 @@
         </a>
     </div>
 
-    <!-- Buscador y Filtro -->
-    <div class="flex items-center gap-3 w-full mb-4">
-        <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
-            <input type="text" placeholder="Buscar por nombre, DNI o grado..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500" />
-        </div>
-        <select class="min-w-[180px] px-3 py-2 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500">
-            <option value="">Todos los grados</option>
-            <option value="1">1° Grado</option>
-            <option value="2">2° Grado</option>
-        </select>
+   <!-- Buscador y Filtro -->
+<form action="{{ route('matricula.index') }}" method="GET" class="flex items-center gap-3 w-full mb-4">
+    <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+        <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar por nombre, DNI o grado..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500" />
+    </div>
+    <select name="grado" onchange="this.form.submit()" class="min-w-[180px] px-3 py-2 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500">
+        <option value="">Todos los grados</option>
+        <option value="1" {{ request('grado') == '1' ? 'selected' : '' }}>1° Grado</option>
+        <option value="2" {{ request('grado') == '2' ? 'selected' : '' }}>2° Grado</option>
+        <option value="3" {{ request('grado') == '3' ? 'selected' : '' }}>3° Grado</option>
+        <option value="4" {{ request('grado') == '4' ? 'selected' : '' }}>4° Grado</option>
+        <option value="5" {{ request('grado') == '5' ? 'selected' : '' }}>5° Grado</option>
+        <option value="6" {{ request('grado') == '6' ? 'selected' : '' }}>6° Grado</option>
+    </select>
+    <button type="submit" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Buscar
+    </button>
+    @if(request('buscar') || request('grado'))
+        <a href="{{ route('matricula.index') }}" class="px-3 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200">
+            Limpiar
+        </a>
+    @endif
+</form>
     </div>
 
     <!-- Tabla -->
@@ -37,34 +50,27 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
-                @php
-                    $alumnos = [
-                        ['Sofía Torres García', '1° Secundaria', 'Activo'],
-                        ['Mateo Rojas Díaz', '2° Primaria', 'Activo'],
-                        ['Valentina Castillo Pérez', '1° Primaria', 'Pendiente'],
-                        ['Diego Fernández Ruiz', '3° Secundaria', 'Activo'],
-                    ];
-                @endphp
-
-                @foreach($alumnos as $i => $alumno)
-                <tr class="hover:bg-slate-50">
-                    <td class="p-4">{{ $i + 1 }}</td>
-                    <td class="p-4 font-medium text-slate-800">{{ $alumno[0] }}</td>
-                    <td class="p-4">{{ $alumno[1] }}</td>
-                    <td class="p-4">
-                        <span class="px-2.5 py-1 text-xs font-medium rounded-full {{ $alumno[2] == 'Activo' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">
-                            {{ $alumno[2] }}
-                        </span>
-                    </td>
-                    <td class="p-4">
-                        <div class="flex items-center justify-center gap-3">
-                            <a href="#" title="Ver" class="text-slate-600 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></a>
-                            <a href="#" title="Editar" class="text-slate-600 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
-                            <a href="#" onclick="window.print()" title="Imprimir" class="text-slate-600 hover:text-emerald-600"><i data-lucide="printer" class="w-4 h-4"></i></a>
-                        </div>
-                    </td>
+    @foreach ($matriculas as $matricula)
+    <tr>
+        <td class="p-4">{{ $loop->iteration }}</td>
+        <td class="p-4 font-medium text-slate-800">
+            {{ $matricula->estudiante->nombres ?? '' }} {{ $matricula->estudiante->apellidos ?? '' }}
+        </td>
+        <td class="p-4">{{ $matricula->grado }}</td>
+        <td class="p-4">
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+                {{ $matricula->estado }}
+            </span>
+        </td>
+        <td class="p-4">
+    <div class="flex items-center justify-center gap-3">
+        <a href="#" onclick="window.print()" title="Imprimir" class="text-slate-600 hover:text-emerald-600"><i data-lucide="printer" class="w-4 h-4"></i></a>
+    </div>
+</td>
+    </tr>
+    @endforeach
+</tbody>
                 </tr>
-                @endforeach
             </tbody>
         </table>
     </div>
