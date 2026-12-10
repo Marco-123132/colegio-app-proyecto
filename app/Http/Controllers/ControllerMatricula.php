@@ -100,4 +100,11 @@ Matricula::create([
 ]);
     return redirect()->route('matricula.index')->with('success', 'Matrícula registrada correctamente.');
 }
+public function destroy($id)
+{
+    $matricula = Matricula::findOrFail($id);
+    $matricula->delete();
+
+    return redirect()->route('matricula.index')->with('success', 'Matrícula eliminada correctamente.');
+}
 }

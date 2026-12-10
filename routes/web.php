@@ -25,5 +25,6 @@ Route::get('/pagos', [ControllerPagos::class, 'index'])->name('pagos.index');
 Route::get('/pagos/create', [ControllerPagos::class, 'create'])->name('pagos.create');
 Route::post('/pagos', [ControllerPagos::class, 'store'])->name('pagos.store');
 Route::get('/reportes', [ControllerReportes::class, 'index'])->name('reportes.index');
+Route::delete('/matricula/{id}', [ControllerMatricula::class, 'destroy'])->name('matricula.destroy');
 
 Route::get('/configuracion', [ControllerConfiguracion::class, 'index'])->name('configuracion.index');
